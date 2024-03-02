@@ -8,6 +8,8 @@ The opened pull request will use the auto merge feature which have some requirem
 
 In addition, as this workflow create a pull request from an action, the `Allow GitHub Actions to create and approve pull requests` settings must be enabled in repository settings.
 
+Check that a `automerge` label exists in the repository, create it otherwise. You may add additional labels if needed or use different label than `automerge`. For consistency across the organization, we recommend using at least `automerge` label.
+
 ## Usage
 
 ```yaml
@@ -17,9 +19,7 @@ on:
   workflow_dispatch: 
   push:
     branches: 
-      - '7.14.x'
-      - '7.15.x'
-      - '8.0.x'
+      - '[0-9]+.[0-9]+.x'
       - 'master'
       - 'release-*'
 
@@ -27,6 +27,8 @@ jobs:
   create-merge-pr:
     uses: bonitasoft/github-workflows/.github/workflows/_reusable_create_merge_pr.yml@main
     secrets: inherit
+    with:
+      labels: automerge # default value, can be a comma separated list
 ```
 **NOTE**: The branches list have to be maintained properly when support versions are removed or added. It is sadly currently not possible to use a variables at this location yet.
 
