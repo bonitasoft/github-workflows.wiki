@@ -27,7 +27,7 @@ on:
 
 jobs:
   push-subtree:
-    uses: "bonitasoft/github-workflows/.github/workflows/_reusable_push_to_subtree.yml@chore/push_to_subtree_workflow"
+    uses: "bonitasoft/github-workflows/.github/workflows/_reusable_push_to_subtree.yml@main"
     with:
       remote: https://github.com/bonitasoft/bonita-studio.git
       prefix: community # Default value
