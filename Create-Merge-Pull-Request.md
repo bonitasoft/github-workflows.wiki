@@ -6,9 +6,16 @@ The opened pull request will use the auto merge feature which have some requirem
 * auto-merge must be enabled in the repository settings.
 * it is required to configure branch protection and required checks to ensure that the pull request is valid before the automatic merge.
 
-In addition, as this workflow creates a pull request from an action, the `Allow GitHub Actions to create and approve pull requests` settings must be enabled in repository settings.
+In addition, as this workflow creates a pull request from an action, the `Allow GitHub Actions to create and approve pull requests` settings must be enabled in repository settings, like below:
+
+![image](https://github.com/bonitasoft/github-workflows/assets/4921958/0d40f5dd-5738-49cf-91ee-4c1ce7ae34e3)
+
 
 Check that an `automerge` label exists in the repository, create it otherwise. You may add additional labels if needed or use a different label than `automerge`. For consistency across the organization, we recommend using at least `automerge` label.
+To add a new label, go to `Pull Requests` tab and click on `Labels`:
+
+![image](https://github.com/bonitasoft/github-workflows/assets/4921958/c5179e36-7096-41f6-99da-2f48fb54feb9)
+
 
 ## Usage
 
