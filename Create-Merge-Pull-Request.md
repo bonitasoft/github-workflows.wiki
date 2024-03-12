@@ -40,6 +40,30 @@ jobs:
 ```
 **NOTE**: The branch list has to be maintained properly when support versions are removed or added. It is sadly currently not possible to use a variables at this location yet.
 
+## Required status checks to pass
+
+To leverage the auto-merge feature properly, we use a repository ruleset that enable `Required status checks to pass`.
+To have a flexible solution, we recommend adding the following workflow in your repository as `allchecks` will used as required check.
+
+Why not just using the `build-pr` check ? 
+
+The `build-pr` check may not be triggered in all cases, for example when `paths-ignore` is configured. The workflow below allow this use case.  
+This should be a temporary solution as [GitHub is working on this use case](https://github.com/marketplace/actions/allcheckspassed#limitations).
+
+```yaml
+name: All checks pass
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, ready_for_review ]
+
+jobs:
+  allchecks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: wechuli/allcheckspassed@v1
+```
+
 ## Contributors
 
 [@rbioteau](https://github.com/rbioteau)
