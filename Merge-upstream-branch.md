@@ -25,3 +25,8 @@ When a merge operation is in conflict a pull request is opened in conflict and a
 ## Contributors
 
 [@rbioteau](https://github.com/rbioteau)
+
+
+## References
+
+[_reusable_merge_upstream.yml](https://github.com/bonitasoft/github-workflows/blob/main/.github/workflows/_reusable_merge_upstream.yml)
